@@ -315,6 +315,46 @@ Body: `{ "body": "..." }`, trimmed, then 1-2000 characters. `author` is the logg
 #### DELETE /interviewers/{id}/comments/{comment_id} (auth required)
 `404` "Comment not found" if the comment doesn't exist or belongs to another interviewer.
 
+### Apps
+
+The apps listed on the site's Apps page. Reading is public; changes require authentication.
+
+#### GET /apps
+Every app, ordered by `position` (lowest first), then oldest first. Not paginated.
+
+```json
+{
+  "apps": [
+    {
+      "id": "1",
+      "name": "OkNetwork (knet)",
+      "summary": "A desktop app that watches remote job boards...",
+      "url": "https://github.com/cagustinenriquez/knet",
+      "icon": "/apps/knet.png",
+      "tags": ["Electron", "Desktop"],
+      "download": "https://github.com/cagustinenriquez/knet/releases/latest",
+      "releases": "cagustinenriquez/knet",
+      "snap_store": "oknetwork",
+      "position": 0,
+      "created_at": "2026-12-09T12:00:00",
+      "updated_at": "2026-12-09T12:00:00"
+    }
+  ],
+  "total": 1
+}
+```
+
+#### GET /apps/{id}
+Get one app. `404` "App not found" if not found.
+
+#### POST /apps (auth required)
+`name`, `summary` and `url` are required. Optional: `icon` (image path on the site), `tags`, `download` (page with every download), `releases` (public GitHub repo `owner/name`; the Apps page shows install buttons from its latest release), `snap_store` (Snap Store name) and `position` (default `0`). Blank optional fields are stored as `null`.
+
+#### PUT /apps/{id} (auth required)
+Any app field. Only fields sent are changed; send `""` or `null` to clear an optional field.
+
+#### DELETE /apps/{id} (auth required)
+
 ### Health Check
 
 #### GET /health

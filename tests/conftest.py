@@ -47,6 +47,7 @@ if REST_MODE and not TEST_DATABASE_URL:
 
 TABLES = [
     "posts", "recruiters", "recruiter_comments", "interviewers", "interviewer_comments", "users",
+    "apps",
 ]
 
 

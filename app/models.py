@@ -146,3 +146,42 @@ class InterviewerComment(BaseModel):
     author: str
     body: str
     created_at: datetime
+
+
+class AppBase(BaseModel):
+    name: str = Field(min_length=1)
+    summary: str = Field(min_length=1)
+    url: str = Field(min_length=1)  # source / home page
+    icon: Optional[str] = None  # image path on the site, e.g. /apps/knet.png
+    tags: List[str] = []
+    download: Optional[str] = None  # page with every download
+    releases: Optional[str] = None  # public GitHub repo "owner/name"
+    snap_store: Optional[str] = None  # Snap Store name
+    position: int = 0  # order on the Apps page: lowest first
+
+
+class AppCreate(AppBase):
+    pass
+
+
+class AppUpdate(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=1)
+    summary: Optional[str] = Field(default=None, min_length=1)
+    url: Optional[str] = Field(default=None, min_length=1)
+    icon: Optional[str] = None
+    tags: Optional[List[str]] = None
+    download: Optional[str] = None
+    releases: Optional[str] = None
+    snap_store: Optional[str] = None
+    position: Optional[int] = None
+
+
+class App(AppBase):
+    id: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class AppListResponse(BaseModel):
+    apps: List[App]
+    total: int
