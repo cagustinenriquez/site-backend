@@ -92,3 +92,23 @@ class InterviewerCommentRow(Base):
     author: Mapped[str] = mapped_column(String(150))
     body: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class AppRow(Base):
+    """An app shown on the site's Apps page"""
+    __tablename__ = "apps"
+    __table_args__ = {"sqlite_autoincrement": True}
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(255))
+    summary: Mapped[str] = mapped_column(Text)
+    url: Mapped[str] = mapped_column(String(500))
+    icon: Mapped[Optional[str]] = mapped_column(String(500))
+    tags: Mapped[List[str]] = mapped_column(JSON, default=list)
+    download: Mapped[Optional[str]] = mapped_column(String(500))
+    releases: Mapped[Optional[str]] = mapped_column(String(255))
+    snap_store: Mapped[Optional[str]] = mapped_column(String(255))
+    # Order on the Apps page: lowest first
+    position: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime)
+    updated_at: Mapped[datetime] = mapped_column(DateTime)
